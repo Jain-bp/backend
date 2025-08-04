@@ -1,0 +1,81 @@
+-- 创建admin表
+CREATE TABLE IF NOT EXISTS admin (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名',
+    password VARCHAR(255) NOT NULL COMMENT '密码',
+    real_name VARCHAR(100) COMMENT '真实姓名',
+    email VARCHAR(100) COMMENT '邮箱',
+    phone VARCHAR(20) COMMENT '手机号',
+    avatar VARCHAR(500) COMMENT '头像',
+    role VARCHAR(20) DEFAULT 'ADMIN' COMMENT '角色',
+    status INT DEFAULT 1 COMMENT '状态 1-启用 0-禁用',
+    last_login_time TIMESTAMP NULL COMMENT '最后登录时间',
+    login_ip VARCHAR(50) COMMENT '登录IP',
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted INT DEFAULT 0 COMMENT '逻辑删除 0-未删除 1-已删除',
+    KEY idx_username (username),
+    KEY idx_status (status),
+    KEY idx_deleted (deleted)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理员表';
+
+-- 创建member表
+CREATE TABLE IF NOT EXISTS member (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    member_number VARCHAR(20) NOT NULL UNIQUE COMMENT '会员编号',
+    name VARCHAR(100) NOT NULL COMMENT '姓名',
+    phone VARCHAR(20) COMMENT '手机号',
+    gender INT COMMENT '性别 0-未知 1-男 2-女',
+    age INT COMMENT '年龄',
+    id_card VARCHAR(18) COMMENT '身份证号',
+    emergency_contact VARCHAR(100) COMMENT '紧急联系人',
+    emergency_phone VARCHAR(20) COMMENT '紧急联系人电话',
+    address VARCHAR(500) COMMENT '地址',
+    membership_type VARCHAR(20) DEFAULT 'MINUTE' COMMENT '会员类型',
+    balance DECIMAL(10,2) DEFAULT 0.00 COMMENT '余额',
+    remaining_minutes INT DEFAULT 0 COMMENT '剩余时间（分钟）',
+    total_recharge DECIMAL(10,2) DEFAULT 0.00 COMMENT '累计充值',
+    expiry_date TIMESTAMP NULL COMMENT '到期时间',
+    last_checkin_time TIMESTAMP NULL COMMENT '最后签到时间',
+    checkin_count INT DEFAULT 0 COMMENT '签到次数',
+    status INT DEFAULT 1 COMMENT '状态 1-正常 0-冻结',
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted INT DEFAULT 0 COMMENT '逻辑删除 0-未删除 1-已删除',
+    KEY idx_member_number (member_number),
+    KEY idx_phone (phone),
+    KEY idx_status (status),
+    KEY idx_deleted (deleted)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='会员表';
+
+-- 创建recharge_record表
+CREATE TABLE IF NOT EXISTS recharge_record (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    member_id BIGINT NOT NULL COMMENT '会员ID',
+    member_number VARCHAR(20) COMMENT '会员编号',
+    amount DECIMAL(10,2) NOT NULL COMMENT '充值金额',
+    recharge_type VARCHAR(20) NOT NULL COMMENT '充值类型',
+    payment_method VARCHAR(20) NOT NULL COMMENT '支付方式',
+    description TEXT COMMENT '备注',
+    status INT DEFAULT 1 COMMENT '状态 1-成功 0-失败',
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted INT DEFAULT 0 COMMENT '逻辑删除 0-未删除 1-已删除',
+    KEY idx_member_id (member_id),
+    KEY idx_member_number (member_number),
+    KEY idx_status (status),
+    KEY idx_deleted (deleted),
+    KEY idx_create_time (create_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='充值记录表';
+
+-- 插入测试数据（使用INSERT IGNORE避免重复插入）
+INSERT IGNORE INTO admin (username, password, real_name, role, status, deleted) VALUES 
+('admin', '$2a$10$NkurEvZSIPGuLjiTYM6GHe37cPuRZVI5WHGDAoHJNwPV/DAbAAkJC', '超级管理员', 'ADMIN', 1, 0);
+-- 密码是: admin123
+
+-- 插入BlackPink成员测试数据 (gender: 0=未知, 1=男, 2=女)
+INSERT IGNORE INTO member (member_number, name, phone, gender, age, membership_type, balance, remaining_minutes, status, deleted) VALUES 
+('BP001', 'Jennie Kim', '13800138001', 2, 28, 'MONTH', 1000.00, 3000, 1, 0),
+('BP002', 'Lisa Manoban', '13800138002', 2, 27, 'MONTH', 1200.00, 3600, 1, 0),
+('BP003', 'Rosé Park', '13800138003', 2, 27, 'WEEK', 800.00, 2400, 1, 0),
+('BP004', 'Jisoo Kim', '13800138004', 2, 29, 'YEAR', 2000.00, 12000, 1, 0); 

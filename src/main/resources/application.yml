@@ -1,0 +1,110 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: blackpink-gym-management
+  main:
+    allow-circular-references: true
+
+  # 数据源配置 - 使用MySQL数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/blackpink_gym?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: root
+    password: Vvj!3344179
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # SQL初始化 - 禁用自动初始化，使用手动初始化脚本
+  sql:
+    init:
+      mode: never  # 禁用自动SQL初始化
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB      # 单个文件最大10MB
+      max-request-size: 10MB   # 总请求大小最大10MB
+      enabled: true
+
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      # 移除逻辑删除配置，改为硬删除
+      # logic-delete-field: deleted
+      # logic-delete-value: 1
+      # logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# JWT配置
+jwt:
+  secret: blackpink-gym-management-jwt-secret-key-2024
+  expiration: 86400000  # 24小时
+  header: Authorization
+  prefix: Bearer
+
+# 日志配置
+logging:
+  level:
+    com.blackpink: debug
+    org.springframework.security: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# MQTT配置
+mqtt:
+  server: 8.145.36.224
+  port: 1883
+  username: blackpink
+  password: Vvj!3344179
+  client-id: blackpink-gym-server
+  connection-timeout: 30
+  keep-alive-interval: 60
+  automatic-reconnect: true
+  clean-session: true
+
+# BlackPink平台加密配置
+blackpink:
+  platform:
+    crypto:
+      # 是否启用加密功能
+      enabled: true
+      # 24字节对称密钥（生产环境请使用安全随机生成的密钥）
+      # 如果不配置，系统将自动生成安全随机密钥
+      platform-key: "BpGym2024SecureKey123456"
+      # 16字节初始化向量（生产环境请使用安全随机生成的IV）
+      # 如果不配置，系统将自动生成安全随机IV
+      platform-iv: "BpGym2024IV12345"
+      # 平台显示名称
+      platform-name: "BlackPink健身房管理平台" 

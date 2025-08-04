@@ -1,0 +1,212 @@
+package com.blackpink.gym.service.impl;
+
+import com.blackpink.gym.dto.DeviceIdentifyCallbackRequest;
+import com.blackpink.gym.entity.DeviceIdentifyRecord;
+import com.blackpink.gym.entity.Member;
+import com.blackpink.gym.entity.MemberAccessRecord;
+import com.blackpink.gym.mapper.DeviceIdentifyRecordMapper;
+import com.blackpink.gym.mapper.MemberAccessRecordMapper;
+import com.blackpink.gym.mapper.MemberMapper;
+import com.blackpink.gym.service.DeviceIdentifyService;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.RestTemplate;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.List;
+
+/**
+ * 设备识别服务实现类
+ */
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class DeviceIdentifyServiceImpl implements DeviceIdentifyService {
+    
+    private final DeviceIdentifyRecordMapper deviceIdentifyRecordMapper;
+    private final MemberAccessRecordMapper memberAccessRecordMapper;
+    private final MemberMapper memberMapper;
+    
+    @Override
+    @Transactional
+    public void processIdentifyCallback(DeviceIdentifyCallbackRequest request) {
+        log.info("处理设备识别回调: deviceKey={}, personId={}, type={}", 
+                request.getDeviceKey(), request.getPersonId(), request.getType());
+        
+        // 1. 保存识别记录
+        DeviceIdentifyRecord record = createIdentifyRecord(request);
+        deviceIdentifyRecordMapper.insert(record);
+        
+        // 2. 判断是否为成功识别且不是陌生人
+        if (isSuccessfulIdentify(request)) {
+            createMemberAccessRecord(request, record);
+        }
+    }
+    
+    private DeviceIdentifyRecord createIdentifyRecord(DeviceIdentifyCallbackRequest request) {
+        DeviceIdentifyRecord record = new DeviceIdentifyRecord();
+        record.setDeviceKey(request.getDeviceKey());
+        record.setPersonId(request.getPersonId());
+        record.setIdentifyTime(Long.parseLong(request.getTime()));
+        record.setIdentifyType(request.getIdentifyType());
+        record.setTypeDetail(request.getType());
+        record.setPhotoPath(request.getPath());
+        record.setBase64Photo(request.getBase64());
+        record.setCreateTime(LocalDateTime.now());
+        record.setUpdateTime(LocalDateTime.now());
+        
+        return record;
+    }
+
+    
+    @Override
+    public boolean setDeviceCallbackUrl(String deviceIp, Integer devicePort, String devicePassword, String callbackUrl) {
+        try {
+            String url = String.format("http://%s:%d/setIdentifyCallBack", deviceIp, devicePort);
+            
+            RestTemplate restTemplate = new RestTemplate();
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+            
+            MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
+            formData.add("pass", devicePassword);
+            formData.add("callbackUrl", callbackUrl);
+            
+            HttpEntity<MultiValueMap<String, String>> requestEntity = new HttpEntity<>(formData, headers);
+            
+            String response = restTemplate.postForObject(url, requestEntity, String.class);
+            log.info("设置设备回调地址响应: {}", response);
+            
+            return response != null && response.contains("success");
+            
+        } catch (Exception e) {
+            log.error("设置设备回调地址失败", e);
+            return false;
+        }
+    }
+    
+    private boolean isSuccessfulIdentify(DeviceIdentifyCallbackRequest request) {
+        return "1".equals(request.getIdentifyType()) && 
+               request.getPersonId() != null && 
+               !request.getPersonId().isEmpty();
+    }
+    
+    private LocalDateTime parseRecognizeTime(String timeStr) {
+        try {
+            long timestamp = Long.parseLong(timeStr);
+            return LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), ZoneId.systemDefault());
+        } catch (NumberFormatException e) {
+            log.warn("解析识别时间失败: {}", timeStr);
+            return LocalDateTime.now();
+        }
+    }
+    
+    private void createMemberAccessRecord(DeviceIdentifyCallbackRequest request, DeviceIdentifyRecord record) {
+        // 查找会员
+        QueryWrapper<Member> memberQuery = new QueryWrapper<>();
+        memberQuery.eq("member_no", request.getPersonId());
+        Member member = memberMapper.selectOne(memberQuery);
+        
+        if (member == null) {
+            log.warn("未找到会员: {}", request.getPersonId());
+            return;
+        }
+        
+        // 解析识别时间
+        LocalDateTime identifyTime = parseRecognizeTime(request.getTime());
+        
+        // 检查有效性
+        if (!"1".equals(request.getPassTimeType())) {
+            log.info("会员不在有效时间段: memberNo={}, passTimeType={}", 
+                    member.getMemberNumber(), request.getPassTimeType());
+            return;
+        }
+        
+        // 查找最近的进出记录
+        QueryWrapper<MemberAccessRecord> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("member_no", member.getMemberNumber())
+                   .orderByDesc("access_time")
+                   .last("LIMIT 1");
+        
+        MemberAccessRecord lastRecord = memberAccessRecordMapper.selectOne(queryWrapper);
+        
+        // 判断是进入还是离开
+        String accessType = determineAccessType(lastRecord, identifyTime);
+        
+        // 创建进出记录
+        MemberAccessRecord accessRecord = new MemberAccessRecord();
+        accessRecord.setMemberNo(member.getMemberNumber());
+        accessRecord.setMemberName(member.getName());
+        accessRecord.setDeviceKey(request.getDeviceKey());
+        accessRecord.setAccessType(accessType);
+        accessRecord.setAccessTime(identifyTime);
+        accessRecord.setIdentifyRecordId(record.getId());
+        accessRecord.setBillingStatus(MemberAccessRecord.BILLING_STATUS_PENDING);
+        accessRecord.setCreateTime(LocalDateTime.now());
+        accessRecord.setUpdateTime(LocalDateTime.now());
+        
+        // 如果是离开，计算停留时间和费用
+        if (MemberAccessRecord.ACCESS_TYPE_OUT.equals(accessType) && lastRecord != null) {
+            calculateDurationAndBilling(accessRecord, lastRecord, member);
+        }
+        
+        memberAccessRecordMapper.insert(accessRecord);
+        
+        log.info("创建会员进出记录: memberNo={}, accessType={}, time={}", 
+                member.getMemberNumber(), accessType, identifyTime);
+    }
+    
+    private String determineAccessType(MemberAccessRecord lastRecord, LocalDateTime identifyTime) {
+        if (lastRecord == null) {
+            return MemberAccessRecord.ACCESS_TYPE_IN;
+        }
+        
+        // 如果最后一次是进入，这次就是离开
+        if (MemberAccessRecord.ACCESS_TYPE_IN.equals(lastRecord.getAccessType())) {
+            return MemberAccessRecord.ACCESS_TYPE_OUT;
+        } else {
+            return MemberAccessRecord.ACCESS_TYPE_IN;
+        }
+    }
+    
+    private void calculateDurationAndBilling(MemberAccessRecord outRecord, 
+                                           MemberAccessRecord inRecord, 
+                                           Member member) {
+        // 计算停留时间（分钟）
+        long durationMinutes = java.time.Duration.between(
+            inRecord.getAccessTime(), 
+            outRecord.getAccessTime()
+        ).toMinutes();
+        
+        outRecord.setDurationMinutes((int) durationMinutes);
+        
+        // 根据会员类型计算费用
+        // 这里简化处理，实际应该根据member_billing_config表配置
+        if ("MINUTE".equals(member.getMembershipType())) {
+            // 按分钟计费，1元/分钟
+            outRecord.setBillingAmount(new BigDecimal(durationMinutes));
+        } else if ("TIMES".equals(member.getMembershipType())) {
+            // 按次计费，20元/次
+            outRecord.setBillingAmount(new BigDecimal("20.00"));
+        } else {
+            // 其他类型（周卡、月卡、年卡）免费
+            outRecord.setBillingAmount(new BigDecimal("0.00"));
+        }
+        
+        outRecord.setBillingStatus(MemberAccessRecord.BILLING_STATUS_BILLED);
+        
+        log.info("计算会员费用: memberNo={}, duration={}分钟, amount={}", 
+                member.getMemberNumber(), durationMinutes, outRecord.getBillingAmount());
+    }
+} 

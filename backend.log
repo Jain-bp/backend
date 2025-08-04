@@ -1,0 +1,399 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.1.5)
+
+2025-07-17 13:48:07 [main] INFO  c.b.gym.GymManagementApplication - Starting GymManagementApplication v1.0.0 using Java 21.0.7 with PID 93803 (/Users/wangjian/cursor/blackpink/backend/target/gym-management-1.0.0.jar started by wangjian in /Users/wangjian/cursor/blackpink/backend)
+2025-07-17 13:48:07 [main] DEBUG c.b.gym.GymManagementApplication - Running with Spring Boot v3.1.5, Spring v6.0.13
+2025-07-17 13:48:07 [main] INFO  c.b.gym.GymManagementApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-17 13:48:08 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-07-17 13:48:08 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-17 13:48:08 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.15]
+2025-07-17 13:48:08 [main] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-07-17 13:48:08 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 915 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.1.104 network interface 
+Get network interface info: name:en0 (en0)
+Initialization Sequence datacenterId:23 workerId:0
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2025-07-17 13:48:09 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 0d03801a-9097-495f-9ba8-da8ea1a84d19
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-07-17 13:48:09 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4e8e8621, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@c446b14, org.springframework.security.web.context.SecurityContextHolderFilter@6dd93a21, org.springframework.security.web.header.HeaderWriterFilter@160396db, org.springframework.web.filter.CorsFilter@3af356f, org.springframework.security.web.authentication.logout.LogoutFilter@30404dba, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@304a3655, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@12a160c2, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4443ef6f, org.springframework.security.web.session.SessionManagementFilter@21719a0, org.springframework.security.web.access.ExceptionTranslationFilter@c4c0b41, org.springframework.security.web.access.intercept.AuthorizationFilter@783efb48]
+2025-07-17 13:48:09 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-07-17 13:48:09 [main] INFO  c.b.gym.GymManagementApplication - Started GymManagementApplication in 2.655 seconds (process running for 2.912)
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-07-17 13:53:33 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing POST /device-identify/callback
+2025-07-17 13:53:33 [http-nio-8080-exec-1] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 13:53:33 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured POST /device-identify/callback
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  c.b.g.c.DeviceIdentifyController - 收到设备识别回调: deviceKey=device-001, personId=person-001, type=IN, time=1734269008000
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@206c9417
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  c.b.g.s.i.DeviceIdentifyServiceImpl - 开始处理设备识别回调: deviceKey=device-001, personId=person-001, type=IN
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  c.b.g.s.i.DeviceIdentifyServiceImpl - 收到设备识别事件: deviceKey=device-001, personId=person-001, type=IN
+2025-07-17 13:53:33 [http-nio-8080-exec-1] INFO  c.b.g.s.i.DeviceIdentifyServiceImpl - 设备识别事件处理完成
+2025-07-17 14:02:25 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /auth/user-info
+2025-07-17 14:02:25 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /auth/user-info
+2025-07-17 14:02:25 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing GET /auth/user-info
+2025-07-17 14:02:25 [http-nio-8080-exec-4] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:25 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured GET /auth/user-info
+2025-07-17 14:02:25 [http-nio-8080-exec-5] DEBUG o.s.security.web.FilterChainProxy - Securing GET /auth/user-info
+2025-07-17 14:02:25 [http-nio-8080-exec-5] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:25 [http-nio-8080-exec-5] DEBUG o.s.security.web.FilterChainProxy - Secured GET /auth/user-info
+2025-07-17 14:02:28 [http-nio-8080-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /member/page?page=1&size=100
+2025-07-17 14:02:28 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing GET /member/page?page=1&size=100
+2025-07-17 14:02:28 [http-nio-8080-exec-9] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:28 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Secured GET /member/page?page=1&size=100
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5001c6a0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@644763796 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM member WHERE deleted = 0 AND (? IS NULL OR member_no LIKE CONCAT('%', ?, '%')) AND (? IS NULL OR name LIKE CONCAT('%', ?, '%')) AND (? IS NULL OR phone LIKE CONCAT('%', ?, '%')) AND (? IS NULL OR membership_type = ?) AND (? IS NULL OR status = ?)
+==> Parameters: null, null, null, null, null, null, null, null, null, null
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT id, member_no, name, phone, open_id, gender, id_card, emergency_contact, emergency_phone, membership_type, remaining_minutes, times_card_remaining, month_card_expire_time, year_card_expire_time, priority_card_type, total_recharge, status, membership_expire_time, face_binding_status, create_time, update_time, deleted FROM member WHERE deleted = 0 AND (? IS NULL OR member_no LIKE CONCAT('%', ?, '%')) AND (? IS NULL OR name LIKE CONCAT('%', ?, '%')) AND (? IS NULL OR phone LIKE CONCAT('%', ?, '%')) AND (? IS NULL OR membership_type = ?) AND (? IS NULL OR status = ?) ORDER BY create_time DESC LIMIT ?
+==> Parameters: null, null, null, null, null, null, null, null, null, null, 100(Long)
+<==    Columns: id, member_no, name, phone, open_id, gender, id_card, emergency_contact, emergency_phone, membership_type, remaining_minutes, times_card_remaining, month_card_expire_time, year_card_expire_time, priority_card_type, total_recharge, status, membership_expire_time, face_binding_status, create_time, update_time, deleted
+<==        Row: 17, BP20250706457, Jain, 18510665581, null, 1, , , , MINUTE, 0, 0, 2025-08-06 19:24:26, null, WEEK, 398.00, 1, null, 1, null, 2025-07-07 17:32:20, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5001c6a0]
+2025-07-17 14:02:31 [http-nio-8080-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /device-person/devices
+2025-07-17 14:02:31 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing GET /device-person/devices
+2025-07-17 14:02:31 [http-nio-8080-exec-1] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:31 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured GET /device-person/devices
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@c59e3d6] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1654407700 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT id,device_name,device_ip,device_port,device_password,device_type,serial_number,location,status,enabled,last_heartbeat,create_time,update_time,deleted,remark FROM access_control_device
+==> Parameters: 
+<==    Columns: id, device_name, device_ip, device_port, device_password, device_type, serial_number, location, status, enabled, last_heartbeat, create_time, update_time, deleted, remark
+<==        Row: 5, 主门闸机, 192.168.1.102, 8090, Blackpink618, ACCESS_CONTROL, E03C1CB47E075502, 健身房主入口, 1, 1, 2025-07-15 18:54:36, null, 2025-07-07 11:44:07, 0, 测试更新序列号
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@c59e3d6]
+2025-07-17 14:02:31 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /device-person/statistics?deviceId=5
+2025-07-17 14:02:31 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing GET /device-person/statistics?deviceId=5
+2025-07-17 14:02:31 [http-nio-8080-exec-3] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:31 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured GET /device-person/statistics?deviceId=5
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@28739eee] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@172650879 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM member WHERE deleted=0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@28739eee]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7db0eb2f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2109809389 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM member WHERE deleted = 0 AND face_binding_status = ?
+==> Parameters: 1(Integer)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7db0eb2f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a9c60b4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@806290267 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT id,device_name,device_ip,device_port,device_password,device_type,serial_number,location,status,enabled,last_heartbeat,create_time,update_time,deleted,remark FROM access_control_device WHERE id=?
+==> Parameters: 5(Long)
+<==    Columns: id, device_name, device_ip, device_port, device_password, device_type, serial_number, location, status, enabled, last_heartbeat, create_time, update_time, deleted, remark
+<==        Row: 5, 主门闸机, 192.168.1.102, 8090, Blackpink618, ACCESS_CONTROL, E03C1CB47E075502, 健身房主入口, 1, 1, 2025-07-15 18:54:36, null, 2025-07-07 11:44:07, 0, 测试更新序列号
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a9c60b4]
+2025-07-17 14:02:31 [http-nio-8080-exec-3] INFO  c.b.g.s.impl.DevicePersonServiceImpl - 从设备查询人员: http://192.168.1.102:8090/person/find?pass=Blackpink618&id=-1
+2025-07-17 14:02:31 [http-nio-8080-exec-3] INFO  c.b.g.s.impl.DevicePersonServiceImpl - 设备查询成功
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@34067d08] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2047993936 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE member_no = ? AND deleted = 0
+==> Parameters: BP20250706457(String)
+<==    Columns: id, member_no, name, phone, open_id, gender, id_card, emergency_contact, emergency_phone, membership_type, remaining_minutes, times_card_remaining, week_card_expire_time, month_card_expire_time, year_card_expire_time, priority_card_type, total_recharge, membership_expire_time, status, create_time, update_time, face_binding_status, deleted
+<==        Row: 17, BP20250706457, Jain, 18510665581, null, 1, , , , MINUTE, 0, 0, 2025-07-13 19:23:49, 2025-08-06 19:24:26, null, WEEK, 398.00, null, 1, null, 2025-07-07 17:32:20, 1, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@34067d08]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@cedf903] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1714876586 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE member_no = ? AND deleted = 0
+==> Parameters: 17(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@cedf903]
+2025-07-17 14:02:35 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /device-person/device-primary-list?page=1&size=20&deviceId=5&personName=&personId=
+2025-07-17 14:02:35 [http-nio-8080-exec-5] DEBUG o.s.security.web.FilterChainProxy - Securing GET /device-person/device-primary-list?page=1&size=20&deviceId=5&personName=&personId=
+2025-07-17 14:02:35 [http-nio-8080-exec-5] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:35 [http-nio-8080-exec-5] DEBUG o.s.security.web.FilterChainProxy - Secured GET /device-person/device-primary-list?page=1&size=20&deviceId=5&personName=&personId=
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1532cd6d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@494046778 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT id,device_name,device_ip,device_port,device_password,device_type,serial_number,location,status,enabled,last_heartbeat,create_time,update_time,deleted,remark FROM access_control_device WHERE id=?
+==> Parameters: 5(Long)
+<==    Columns: id, device_name, device_ip, device_port, device_password, device_type, serial_number, location, status, enabled, last_heartbeat, create_time, update_time, deleted, remark
+<==        Row: 5, 主门闸机, 192.168.1.102, 8090, Blackpink618, ACCESS_CONTROL, E03C1CB47E075502, 健身房主入口, 1, 1, 2025-07-15 18:54:36, null, 2025-07-07 11:44:07, 0, 测试更新序列号
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1532cd6d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@430fbb5b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1079332850 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT id,device_name,device_ip,device_port,device_password,device_type,serial_number,location,status,enabled,last_heartbeat,create_time,update_time,deleted,remark FROM access_control_device WHERE id=?
+==> Parameters: 5(Long)
+<==    Columns: id, device_name, device_ip, device_port, device_password, device_type, serial_number, location, status, enabled, last_heartbeat, create_time, update_time, deleted, remark
+<==        Row: 5, 主门闸机, 192.168.1.102, 8090, Blackpink618, ACCESS_CONTROL, E03C1CB47E075502, 健身房主入口, 1, 1, 2025-07-15 18:54:36, null, 2025-07-07 11:44:07, 0, 测试更新序列号
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@430fbb5b]
+2025-07-17 14:02:35 [http-nio-8080-exec-5] INFO  c.b.g.s.impl.DevicePersonServiceImpl - 从设备查询人员: http://192.168.1.102:8090/person/find?pass=Blackpink618&id=-1
+2025-07-17 14:02:35 [http-nio-8080-exec-5] INFO  c.b.g.s.impl.DevicePersonServiceImpl - 设备查询成功
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64434479] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1521024713 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE member_no = ? AND deleted = 0
+==> Parameters: BP20250706457(String)
+<==    Columns: id, member_no, name, phone, open_id, gender, id_card, emergency_contact, emergency_phone, membership_type, remaining_minutes, times_card_remaining, week_card_expire_time, month_card_expire_time, year_card_expire_time, priority_card_type, total_recharge, membership_expire_time, status, create_time, update_time, face_binding_status, deleted
+<==        Row: 17, BP20250706457, Jain, 18510665581, null, 1, , , , MINUTE, 0, 0, 2025-07-13 19:23:49, 2025-08-06 19:24:26, null, WEEK, 398.00, null, 1, null, 2025-07-07 17:32:20, 1, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64434479]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@152e7da] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2135694085 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE member_no = ? AND deleted = 0
+==> Parameters: 17(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@152e7da]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@129215eb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@82332756 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE phone = ? AND deleted = 0
+==> Parameters: 18510665581(String)
+<==    Columns: id, member_no, name, phone, open_id, gender, id_card, emergency_contact, emergency_phone, membership_type, remaining_minutes, times_card_remaining, week_card_expire_time, month_card_expire_time, year_card_expire_time, priority_card_type, total_recharge, membership_expire_time, status, create_time, update_time, face_binding_status, deleted
+<==        Row: 17, BP20250706457, Jain, 18510665581, null, 1, , , , MINUTE, 0, 0, 2025-07-13 19:23:49, 2025-08-06 19:24:26, null, WEEK, 398.00, null, 1, null, 2025-07-07 17:32:20, 1, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@129215eb]
+2025-07-17 14:02:35 [http-nio-8080-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing GET /face/image/BP20250706457
+2025-07-17 14:02:35 [http-nio-8080-exec-7] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:02:35 [http-nio-8080-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured GET /face/image/BP20250706457
+2025-07-17 14:02:35 [http-nio-8080-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing GET /error
+2025-07-17 14:02:35 [http-nio-8080-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured GET /error
+2025-07-17 14:02:35 [http-nio-8080-exec-7] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:03:24 [http-nio-8080-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /recharge-package/page?current=1&size=100
+2025-07-17 14:03:24 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing GET /recharge-package/page?current=1&size=100
+2025-07-17 14:03:24 [http-nio-8080-exec-9] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:03:24 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Secured GET /recharge-package/page?current=1&size=100
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7fbc1f9d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1023669179 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM admin WHERE username = ? AND deleted = 0
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, email, phone, avatar, role, status, last_login_time, login_ip, create_time, update_time, deleted
+<==        Row: 1, admin, $2a$10$NkurEvZSIPGuLjiTYM6GHe37cPuRZVI5WHGDAoHJNwPV/DAbAAkJC, 超级管理员, null, null, null, ADMIN, 1, null, null, 2025-07-02 13:58:54, 2025-07-02 13:58:54, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7fbc1f9d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6011fa72] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1329775955 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM recharge_package WHERE deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 20
+<==      Total: 1
+==>  Preparing: SELECT id,name,type,platform,price,original_price,duration_value,duration_unit,times_value,description,tag,sort_order,status,is_popular,is_recommended,min_purchase,max_purchase,valid_days,discount_rate,start_time,end_time,remark,create_time,update_time,deleted FROM recharge_package WHERE deleted=0 ORDER BY sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 100(Long)
+<==    Columns: id, name, type, platform, price, original_price, duration_value, duration_unit, times_value, description, tag, sort_order, status, is_popular, is_recommended, min_purchase, max_purchase, valid_days, discount_rate, start_time, end_time, remark, create_time, update_time, deleted
+<==        Row: 51, 周卡, WEEKLY, ALL, 88.00, 120.00, 7, DAY, null, 适合短期体验用户, 热门, 1, 1, 1, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 41, 周卡, WEEKLY, ALL, 88.00, 120.00, 7, DAY, null, 适合短期体验用户, 热门, 1, 1, 1, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 52, 月卡, MONTHLY, ALL, 298.00, 360.00, 30, DAY, null, 最受欢迎的选择, 推荐, 2, 1, 0, 1, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 42, 月卡, MONTHLY, ALL, 298.00, 360.00, 30, DAY, null, 最受欢迎的选择, 推荐, 2, 1, 0, 1, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 53, 季卡, QUARTERLY, ALL, 798.00, 1080.00, 90, DAY, null, 性价比超高, 划算, 3, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 43, 季卡, QUARTERLY, ALL, 798.00, 1080.00, 90, DAY, null, 性价比超高, 划算, 3, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 54, 年卡, YEARLY, ALL, 2888.00, 4320.00, 365, DAY, null, 超值年度套餐, 超值, 4, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 44, 年卡, YEARLY, ALL, 2888.00, 4320.00, 365, DAY, null, 超值年度套餐, 超值, 4, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 55, 体验次卡, TIMES, ALL, 168.00, 200.00, null, TIMES, 5, 新手体验专享, 新人, 5, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 45, 体验次卡, TIMES, ALL, 168.00, 200.00, null, TIMES, 5, 新手体验专享, 新人, 5, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 56, 基础次卡, TIMES, ALL, 588.00, 800.00, null, TIMES, 20, 灵活使用，不限时间, 灵活, 6, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 46, 基础次卡, TIMES, ALL, 588.00, 800.00, null, TIMES, 20, 灵活使用，不限时间, 灵活, 6, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 57, 超值次卡, TIMES, ALL, 1288.00, 2000.00, null, TIMES, 50, 大容量，更优惠, 超值, 7, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 47, 超值次卡, TIMES, ALL, 1288.00, 2000.00, null, TIMES, 50, 大容量，更优惠, 超值, 7, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 58, VIP次卡, TIMES, ALL, 2388.00, 4000.00, null, TIMES, 100, VIP专享，尊贵体验, VIP, 8, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 48, VIP次卡, TIMES, ALL, 2388.00, 4000.00, null, TIMES, 100, VIP专享，尊贵体验, VIP, 8, 1, 0, 0, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 59, 小程序专享周卡, WEEKLY, MINIPROGRAM, 78.00, 88.00, 7, DAY, null, 小程序用户专享优惠, 专享, 11, 1, 1, 1, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 49, 小程序专享周卡, WEEKLY, MINIPROGRAM, 78.00, 88.00, 7, DAY, null, 小程序用户专享优惠, 专享, 11, 1, 1, 1, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==        Row: 60, 小程序专享月卡, MONTHLY, MINIPROGRAM, 268.00, 298.00, 30, DAY, null, 小程序用户月卡优惠, 专享, 12, 1, 0, 1, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-14 13:03:04, 2025-07-14 13:03:04, 0
+<==        Row: 50, 小程序专享月卡, MONTHLY, MINIPROGRAM, 268.00, 298.00, 30, DAY, null, 小程序用户月卡优惠, 专享, 12, 1, 0, 1, 1, 10, null, null, null, null, <<BLOB>>, 2025-07-06 21:31:16, 2025-07-06 21:31:16, 0
+<==      Total: 20
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6011fa72]
+2025-07-17 14:03:25 [http-nio-8080-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /recharge/revenue-stats
+2025-07-17 14:03:25 [http-nio-8080-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /recharge/page?current=1&size=10
+2025-07-17 14:03:25 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /recharge/revenue-stats
+2025-07-17 14:03:25 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing GET /recharge/page?current=1&size=10
+2025-07-17 14:03:25 [http-nio-8080-exec-3] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:03:25 [http-nio-8080-exec-2] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:03:25 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured GET /recharge/page?current=1&size=10
+2025-07-17 14:03:25 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /recharge/revenue-stats
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e2ae9da] was not registered for synchronization because synchronization is not active
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@103e75ae] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1915011083 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COALESCE(SUM(amount), 0) FROM recharge_record WHERE deleted = 0 AND payment_status = 1
+==> Parameters: 
+JDBC Connection [HikariProxyConnection@1258990153 wrapping com.mysql.cj.jdbc.ConnectionImpl@5115d68f] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM recharge_record r WHERE r.deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 2
+<==    Columns: COALESCE(SUM(amount), 0)
+<==      Total: 1
+<==        Row: 398.00
+==>  Preparing: SELECT r.*, m.name as memberName, m.phone as memberPhone FROM recharge_record r LEFT JOIN member m ON r.member_id = m.id WHERE r.deleted = 0 ORDER BY r.create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e2ae9da]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53de680c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@452149140 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COALESCE(SUM(amount), 0) FROM recharge_record WHERE deleted = 0 AND payment_status = 1 AND DATE(create_time) = CURDATE()
+==> Parameters: 
+<==    Columns: COALESCE(SUM(amount), 0)
+<==        Row: 0.00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53de680c]
+<==    Columns: id, member_id, member_no, amount, minutes, days, recharge_type, payment_method, payment_status, admin_id, admin_name, order_no, description, status, create_time, update_time, deleted, memberName, memberPhone
+<==        Row: 2, 17, null, 299.00, null, 1, MONTH, CASH, 1, 1, 系统操作员, BP20250706192425826, <<BLOB>>, 1, null, null, 0, Jain, 18510665581
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@10c3e62a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@821916214 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COALESCE(SUM(amount), 0) FROM recharge_record WHERE deleted = 0 AND payment_status = 1 AND YEAR(create_time) = YEAR(NOW()) AND MONTH(create_time) = MONTH(NOW())
+==> Parameters: 
+<==        Row: 1, 17, null, 99.00, null, 1, WEEK, CASH, 1, 1, 系统操作员, BP20250706192348134, <<BLOB>>, 1, null, null, 0, Jain, 18510665581
+<==      Total: 2
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@103e75ae]
+<==    Columns: COALESCE(SUM(amount), 0)
+<==        Row: 0.00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@10c3e62a]
+2025-07-17 14:06:28 [http-nio-8080-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /device-person/devices
+2025-07-17 14:06:28 [http-nio-8080-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing GET /device-person/devices
+2025-07-17 14:06:28 [http-nio-8080-exec-6] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:06:28 [http-nio-8080-exec-6] DEBUG o.s.security.web.FilterChainProxy - Secured GET /device-person/devices
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@251b7e03] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@735872208 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT id,device_name,device_ip,device_port,device_password,device_type,serial_number,location,status,enabled,last_heartbeat,create_time,update_time,deleted,remark FROM access_control_device
+==> Parameters: 
+<==    Columns: id, device_name, device_ip, device_port, device_password, device_type, serial_number, location, status, enabled, last_heartbeat, create_time, update_time, deleted, remark
+<==        Row: 5, 主门闸机, 192.168.1.102, 8090, Blackpink618, ACCESS_CONTROL, E03C1CB47E075502, 健身房主入口, 1, 1, 2025-07-15 18:54:36, null, 2025-07-07 11:44:07, 0, 测试更新序列号
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@251b7e03]
+2025-07-17 14:06:28 [http-nio-8080-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /device-person/statistics?deviceId=5
+2025-07-17 14:06:28 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing GET /device-person/statistics?deviceId=5
+2025-07-17 14:06:28 [http-nio-8080-exec-9] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:06:28 [http-nio-8080-exec-9] DEBUG o.s.security.web.FilterChainProxy - Secured GET /device-person/statistics?deviceId=5
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4bbca060] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1180859092 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM member WHERE deleted=0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4bbca060]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60d05934] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1321294574 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM member WHERE deleted = 0 AND face_binding_status = ?
+==> Parameters: 1(Integer)
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60d05934]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62665871] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1942768 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT id,device_name,device_ip,device_port,device_password,device_type,serial_number,location,status,enabled,last_heartbeat,create_time,update_time,deleted,remark FROM access_control_device WHERE id=?
+==> Parameters: 5(Long)
+<==    Columns: id, device_name, device_ip, device_port, device_password, device_type, serial_number, location, status, enabled, last_heartbeat, create_time, update_time, deleted, remark
+<==        Row: 5, 主门闸机, 192.168.1.102, 8090, Blackpink618, ACCESS_CONTROL, E03C1CB47E075502, 健身房主入口, 1, 1, 2025-07-15 18:54:36, null, 2025-07-07 11:44:07, 0, 测试更新序列号
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62665871]
+2025-07-17 14:06:28 [http-nio-8080-exec-9] INFO  c.b.g.s.impl.DevicePersonServiceImpl - 从设备查询人员: http://192.168.1.102:8090/person/find?pass=Blackpink618&id=-1
+2025-07-17 14:06:28 [http-nio-8080-exec-9] INFO  c.b.g.s.impl.DevicePersonServiceImpl - 设备查询成功
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e9c247b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@250173961 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE member_no = ? AND deleted = 0
+==> Parameters: BP20250706457(String)
+<==    Columns: id, member_no, name, phone, open_id, gender, id_card, emergency_contact, emergency_phone, membership_type, remaining_minutes, times_card_remaining, week_card_expire_time, month_card_expire_time, year_card_expire_time, priority_card_type, total_recharge, membership_expire_time, status, create_time, update_time, face_binding_status, deleted
+<==        Row: 17, BP20250706457, Jain, 18510665581, null, 1, , , , MINUTE, 0, 0, 2025-07-13 19:23:49, 2025-08-06 19:24:26, null, WEEK, 398.00, null, 1, null, 2025-07-07 17:32:20, 1, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5e9c247b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b087770] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1678262166 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM member WHERE member_no = ? AND deleted = 0
+==> Parameters: 17(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b087770]
+2025-07-17 14:07:12 [http-nio-8080-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+2025-07-17 14:07:12 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing POST /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+2025-07-17 14:07:12 [http-nio-8080-exec-3] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:07:12 [http-nio-8080-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured POST /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6686f3a3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@164350962 wrapping com.mysql.cj.jdbc.ConnectionImpl@5115d68f] will not be managed by Spring
+==>  Preparing: SELECT * FROM admin WHERE username = ? AND deleted = 0
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, email, phone, avatar, role, status, last_login_time, login_ip, create_time, update_time, deleted
+<==        Row: 1, admin, $2a$10$NkurEvZSIPGuLjiTYM6GHe37cPuRZVI5WHGDAoHJNwPV/DAbAAkJC, 超级管理员, null, null, null, ADMIN, 1, null, null, 2025-07-02 13:58:54, 2025-07-02 13:58:54, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6686f3a3]
+2025-07-17 14:07:12 [http-nio-8080-exec-3] INFO  c.b.g.s.i.AccessControlDeviceServiceImpl - 设备信息响应: {"code":"LAN_EXP-1006","msg":"The POST method is not supported.","result":1,"success":false}
+
+2025-07-17 14:07:12 [http-nio-8080-exec-3] WARN  c.b.g.s.i.AccessControlDeviceServiceImpl - 设备响应中未找到序列号信息: {"code":"LAN_EXP-1006","msg":"The POST method is not supported.","result":1,"success":false}
+
+2025-07-17 14:07:15 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing POST /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+2025-07-17 14:07:15 [http-nio-8080-exec-2] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:07:15 [http-nio-8080-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured POST /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61a23b5d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1851749365 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM admin WHERE username = ? AND deleted = 0
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, email, phone, avatar, role, status, last_login_time, login_ip, create_time, update_time, deleted
+<==        Row: 1, admin, $2a$10$NkurEvZSIPGuLjiTYM6GHe37cPuRZVI5WHGDAoHJNwPV/DAbAAkJC, 超级管理员, null, null, null, ADMIN, 1, null, null, 2025-07-02 13:58:54, 2025-07-02 13:58:54, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61a23b5d]
+2025-07-17 14:07:15 [http-nio-8080-exec-2] INFO  c.b.g.s.i.AccessControlDeviceServiceImpl - 设备信息响应: {"code":"LAN_EXP-1006","msg":"The POST method is not supported.","result":1,"success":false}
+
+2025-07-17 14:07:15 [http-nio-8080-exec-2] WARN  c.b.g.s.i.AccessControlDeviceServiceImpl - 设备响应中未找到序列号信息: {"code":"LAN_EXP-1006","msg":"The POST method is not supported.","result":1,"success":false}
+
+2025-07-17 14:07:23 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing POST /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+2025-07-17 14:07:23 [http-nio-8080-exec-4] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2025-07-17 14:07:23 [http-nio-8080-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured POST /access-control-device/get-serial-by-ip?deviceIp=192.168.1.102&devicePort=8090&devicePassword=Blackpink618
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc12347] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1552040410 wrapping com.mysql.cj.jdbc.ConnectionImpl@206c9417] will not be managed by Spring
+==>  Preparing: SELECT * FROM admin WHERE username = ? AND deleted = 0
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, email, phone, avatar, role, status, last_login_time, login_ip, create_time, update_time, deleted
+<==        Row: 1, admin, $2a$10$NkurEvZSIPGuLjiTYM6GHe37cPuRZVI5WHGDAoHJNwPV/DAbAAkJC, 超级管理员, null, null, null, ADMIN, 1, null, null, 2025-07-02 13:58:54, 2025-07-02 13:58:54, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc12347]
+2025-07-17 14:07:23 [http-nio-8080-exec-4] INFO  c.b.g.s.i.AccessControlDeviceServiceImpl - 设备信息响应: {"code":"LAN_EXP-1006","msg":"The POST method is not supported.","result":1,"success":false}
+
+2025-07-17 14:07:23 [http-nio-8080-exec-4] WARN  c.b.g.s.i.AccessControlDeviceServiceImpl - 设备响应中未找到序列号信息: {"code":"LAN_EXP-1006","msg":"The POST method is not supported.","result":1,"success":false}
+
+2025-07-17 14:12:44 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-07-17 14:12:44 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
